@@ -1,6 +1,6 @@
 ---
-title: "How to convert Markdown to Shun manuscript format Using Pandoc"
-date: 2026-10-27T10:17:48.000Z
+title: "Updated: How to convert Markdown to Shun manuscript format Using Pandoc"
+date: 2026-11-30T10:17:48.000Z
 permalink: /posts/shun/
 redirect_from: /posts/5926
 tags:
@@ -8,11 +8,7 @@ tags:
   - guides
 ---
 
-This has been updated with better links, better commands, and some extra optional advanced configuration tutorials.
-
-Notes about writing manuscripts in Markdown are after the conversion tutorials.
-
-[You can also find other Shun Manuscript templates on this website](https://pandoc-templates.org/)
+This has been updated with templates to download, better links, better commands, and some extra optional advanced configuration tutorials.
 
 ## Introduction.
 
@@ -24,9 +20,47 @@ Because I’m a Windows user, the below is going to be Windows focused.
 
 I write all my stuff in Markdown and then convert it to other formats using Pandoc. This way, my work is very portable, and I don’t have to transfer every single Macro to new computers. Text files are much smaller than document files so they don’t take up space in my cloud drives.
 
-## Requirements.
+## Downloading my templates instead of doing all the below.
+
+[You can also find other Shun Manuscript templates on this website](https://pandoc-templates.org/)
+
+[I made all the Pandoc templates you will need, here](https://github.com/rkingett/writertools/archive/refs/heads/main.zip) so it is far easier to download my templates and [then put the downloaded templates in your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir)
+
+[If you’d rather use templates for Word instead of writing in Markdown, Shun made templates](https://www.shunn.net/format/templates.html) and [I made modern versions of his templates for Word](https://github.com/rkingett/writertools/tree/8a7a4cda92ad337bb5efecb512643a681b179fa8/Microsoft%20Word%20related)
+
+[After downloading my custom templates](https://github.com/rkingett/writertools/archive/refs/heads/main.zip) just move all the Pandoc templates to your Pandoc data directory and then you are finished! Now you can convert without making these templates yourself.
+
+If you want one command that will download all of my templates, use the below command to download Pandoc, make a Pandoc data folder, then download all the pre made templates into that folder with everything set as the default so you never have to specify anything, ever.
+
+```
+winget install -e --id JohnMacFarlane.Pandoc --accept-package-agreements --accept-source-agreements; $d = "$env:APPDATA\pandoc"; New-Item -ItemType Directory -Path "$d\templates" -Force | Out-Null; @{ "reference.docx" = "https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/novel.docx"; "templates\default.openxml" = "https://github.com/rkingett/writertools/blob/1e65de83b1bfae1a6dca7d4265cb327072b25feb/Pandoc%20templates/shunn.openxml"; "story.docx" = "https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/story.docx"; "reference.odt" = "https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/ShunNewPagesLibreOfficeTemplate.odt" }.GetEnumerator() | Where-Object { $_.Value -like "http*" } | ForEach-Object { Invoke-WebRequest -Uri "$($_.Value)?raw=true" -OutFile (Join-Path $d $_.Key) }
+```
+
+[You can also download my  whole templates directory here and move them as you see fit, later.](https://github.com/rkingett/writertools/archive/refs/heads/main.zip)
+
+After running the above command, all the templates are in [your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir) so you only need to convert stuff with commands like the below.
+
+[If you make the, templates, folder inside of your Pandoc data directory](https://pandoc.org/MANUAL.html#templates) and put a default.openxml file in that templates directory and rename something, reference.docx, you won't need to specify the template when converting. You could just use a command like this command.
+
+```
+pandoc -s Draft.md -o Book.docx
+```
+
+To use a particular template in question, reference it directly in your convert command, like the below. The below automatically looks in [your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir)
+
+```
+pandoc -s Draft.md --template="$env:APPDATA\pandoc\shunn.openxml" --reference-doc="$env:APPDATA\pandoc\novel.docx" -o Book.docx
+```
+
+Otherwise, make the templates yourself below!
+
+## Requirements before making the templates.
 
 The below, though, will definitely take some time to set up. It requires you [knowing Markdown basics,](https://www.markdownguide.org/basic-syntax) being comfortable with using the command line and downloading things from the internet and installing programs, as well as [working with styles and editing styles in Microsoft Word.](https://support.microsoft.com/en-us/office/customize-or-create-new-styles-d38d6e47-f6fc-48eb-a607-1eb120dec563)
+
+[Learn about templates in Pandoc](https://pandoc.org/MANUAL.html#templates)
+
+[Learn about reference files in Pandoc]()
 
 [JAWS tutorials for Microsoft Office are here](https://www.freedomscientific.com/category/webinar/microsoft-office/) and [NVDA tutorials for Word are here](https://www.nvaccess.org/product/microsoft-word-training-for-nvda-ebook/)
 
@@ -36,7 +70,7 @@ The below, though, will definitely take some time to set up. It requires you [kn
 
 For the command line, we’re going to use PowerShell for this because it’s more versatile.
 
-[If you’d rather use templates for Word instead of writing in Markdown, Shun made templates](https://www.shunn.net/format/templates.html) and [I made modern versions of his templates for Word](https://github.com/rkingett/writertools/tree/8a7a4cda92ad337bb5efecb512643a681b179fa8/Microsoft%20Word%20related)
+[If you didn't download these Pandoc templates  above](https://github.com/rkingett/writertools/archive/refs/heads/main.zip) and if you want to do this yourself for the day the provided templates can't be online somewhere anymore, continue reading below to go through making both of these, step by step.
 
 Let’s get started!
 
@@ -49,44 +83,16 @@ Let’s get started!
 Alternatively, you can run this command in Windows Powershell to install Pandoc and make a data directory folder, something you will need.
 
 ```
-winget install -e --id JohnMacFarlane.Pandoc; New-Item -Path "$env:APPDATA" -Name "pandoc" -ItemType Directory; CD CD $env:APPDATA\pandoc
+winget install -e --id JohnMacFarlane.Pandoc --accept-package-agreements --accept-source-agreements; New-Item -Path "$env:APPDATA\pandoc\templates" -ItemType Directory -Force | Out-Null; Set-Location -LiteralPath "$env:APPDATA\pandoc"
 ```
 
 If you use Chocolatey, the below command will install it for you.
 
 ```
-choco install pandoc; New-Item -Path "$env:APPDATA" -Name "pandoc" -ItemType Directory; CD CD $env:APPDATA\pandoc
+choco install pandoc; New-Item -Path "$env:APPDATA\pandoc\templates" -ItemType Directory -Force | Out-Null; Set-Location -LiteralPath "$env:APPDATA\pandoc"
 ```
 
 After you install Pandoc, restart your computer. Now, you should be good to go.
-
-## Use my Pandoc templates instead of making your own
-
-[Download my Pandoc reference templates here](https://github.com/rkingett/writertools/archive/refs/heads/main.zip) or make your own below.
-
-If you want one command that will download all of my templates, use the below command to download Pandoc, make a Pandoc data folder, then download all the pre made templates into that folder.
-
-```
-winget install JohnMacFarlane.Pandoc; $d="$env:APPDATA\pandoc"; if(!(Test-Path $d)){New-Item -ItemType Directory -Path $d | Out-Null}; @("https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/story.docx", "https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/novel.docx", "https://github.com/rkingett/writertools/blob/8a7a4cda92ad337bb5efecb512643a681b179fa8/Pandoc%20templates/ShunNewPagesLibreOfficeTemplate.odt") | ForEach-Object { Invoke-WebRequest -Uri "$_`?raw=true" -OutFile (Join-Path $d ([System.Web.HttpUtility]::UrlDecode((Split-Path $_ -Leaf)))) }
-```
-
-[You can also download my  whole templates directory here and move them as you see fit, later.](https://github.com/rkingett/writertools/archive/refs/heads/main.zip)
-
-After running the above command, all the templates are in [your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir) so you only need to convert stuff with commands like the below.
-
-If you rename something, reference.docx, you won't need to specify the template when converting. You could just use a command like this command.
-
-```
-pandoc -s Draft.md -o Book.docx
-```
-
-To use a particular template in question, reference it directly in your convert command, like the below. The below automatically looks in [your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir)
-
-```
-pandoc -s Draft.md --reference-doc=$env:APPDATA\pandoc\novel.docx -o Book.docx
-```
-
-Otherwise, make the templates yourself below!
 
 ## Creating your own Shun Manuscript templates.
 
@@ -98,7 +104,7 @@ This method requires a lot of setting up, but it’s going to be worth it in the
 
 [First, make sure your Pandoc data directory is created](https://pandoc.org/MANUAL.html#option--data-dir)
 
-then, [get acquainted with Pandocs commands with this getting started page.](https://pandoc.org/getting-started.html) All commands start with -Pandoc, and are usually one line for this tutorial.
+[then, get acquainted with Pandocs commands with this getting started page.](https://pandoc.org/getting-started.html) All commands start with -Pandoc, and are usually one line for this tutorial.
 
 ## Pandoc reference files.
 
@@ -142,7 +148,7 @@ Or, open up Powershell in this user data directory with Windows Explorer.
 
 Press your applications key or Shift F10 on the folder then go down to powershell, then open here as administrator.
 
-Or you can select, copy as path, then open up powershell, type, CD, then hit paste.
+Or you can copy as path with the keyboard command, Control+Shift, C, then open up powershell, type, CD, then hit paste.
 
 After opening up powershell above or doing it first then navigate to where your Pandoc user data folder is or any directory where you want to store templates. To navigate to the Pandoc user data folder quickly, you’d do this,
 
@@ -263,7 +269,7 @@ Before typing anything, you must tell Word to leave the first page blank.
 
 1. Press Alt + N, then H, then E to open the header area. Your screen reader will announce that you are in the header.
 2. Press Alt + J, to open the Header options ribbon menu.
-3. Press, A, to enable, different first pages. Your screen reader will say, different first page on.
+3. Press, A, to enable, different first pages. Your screen reader will say, different first page checkbox checked. If it does not, tab to the checkbox, then check it.
 4. Press page down until you hear "header section, page 2, or "Header - Section 1" or "Header page 2"
 
 ### Step 2: Set Right Alignment and Add Your Last Name
@@ -302,17 +308,70 @@ Why type page numbers manually when Word can automatically assign them. More tha
 2. Press Page Up to check the first-page header. Ensure your screen reader says it is completely blank.
 3. Press Escape to exit the header view and return to editing your main document template.
 
-## Conclusion.
+## Making a new 'ShunnHeader' style for our contact info and word count.
+
+Shunn requires Contact info to go on the top left, and a rounded word count to go at the top right. Unfortunately, Word cannot round the word count automatically in such a way to where it will convert along with our Markdown files but we can at least make everything look fancy in the meantime, if any publications require this info.
+
+1. Press Control, end, to go to the end of the reference document.
+2. Press enter to make a new paragraph.
+3. While on that new, blank, paragraph, the Definition style will still be active. Change this to, Normal, style by pressing, Control, Shift, N.
+4. Press Ctrl+Alt+Shift+S to open the Styles pane.
+5. Tab or shift tab until NVDA announces New Style button, and press Spacebar (or Enter).
+6. Type ShunnHeader in the Name field.
+7. Tab to Style type and verify it says Paragraph.
+8. Tab to Style based on and verify it says Normal (if not, select Normal).
+9. Tab to Style for following paragraph and select ShunnHeader (or Normal).
+10. Tab to Font and select Times New Roman, then Tab to Font Size and select 12.
+11. Press Alt+O, arrow down to Paragraph, and press Enter.
+12. Set Alignment to Left, Special indentation to None, Before to 0 pt, After to 0 pt, and Line spacing to Single
+13. then press tab until you hear tabs button, then press enter.
+14. Type 6.5" in Tab stop position, Tab to Alignment and select Right, keep Leader on 1 (None), press Alt+S to Set, and press Enter to close Tabs.
+15. Press Enter to save and close the New Style dialog. Press escape to exit styles, and finally, delete that extra blank line we made.
+
+## Reference Doc Conclusion.
 
 Now be sure to save it! You are done! YAY!
 
 You can name it, reference.docx, if you want Pandoc to use this template by default.
 
+## Shunn Open XML.
+
+Unfortunately, Word's reference documents cannot place things in an exact order by themselves. [To get Pandoc to put our Shunn contact style before our title, and to make sure the word count appears on the right side of our contact info, we need to make an open XML that will do all the aligning for us.](https://pandoc.org/MANUAL.html#templates)
+
+[The Pandoc guide explains templates well](https://pandoc.org/MANUAL.html#templates) but because this can be quite intense, editing wise, I'll show you how to do it all from the Powershell/terminal window.
+
+[If you'd rather skip making the OpenXML yourself, you can download and use mine, here.](https://github.com/rkingett/writertools/blob/1e65de83b1bfae1a6dca7d4265cb327072b25feb/Pandoc%20templates/shunn.openxml)
+
+If you are unable to download the above, the below chained Powershell command makes one for you in your Pandoc Data Directory.
+
+```powershell
+$d="$env:APPDATA\pandoc\templates"; New-Item $d -ItemType Directory -Force | Out-Null; $b='<w:body>'+"`n"+'$if(name)$<w:p><w:pPr><w:pStyle w:val="ShunnHeader" /></w:pPr>$name$$if(wordcount)$<w:r><w:tab /></w:r>$wordcount$$endif$</w:p>$endif$'+"`n"+'$if(address1)$<w:p><w:pPr><w:pStyle w:val="ShunnHeader" /></w:pPr>$address1$</w:p>$endif$'+"`n"+'$if(address2)$<w:p><w:pPr><w:pStyle w:val="ShunnHeader" /></w:pPr>$address2$</w:p>$endif$'+"`n"+'$if(phone)$<w:p><w:pPr><w:pStyle w:val="ShunnHeader" /></w:pPr>$phone$</w:p>$endif$'+"`n"+'$if(email)$<w:p><w:pPr><w:pStyle w:val="ShunnHeader" /></w:pPr>$email$</w:p>$endif$'; [IO.File]::WriteAllText("$d\shunn.openxml", ((pandoc -D openxml) -join "`n").Replace('<w:body>', $b))
+```
+
+## The YAML to use.
+
+All of the above requires YAML to display all the values and such in the right order.
+
+[You can download and use my YAML data file](https://github.com/rkingett/writertools/blob/1e65de83b1bfae1a6dca7d4265cb327072b25feb/Starting%20Markdown%20files/metadata.yaml) or copy the below to use.
+
+```yaml
+---
+title: "Novel Title or story title"
+author: "by Robert Kingett"
+name: "Robert Kingett"
+address1: "1234 Writer Universe"
+address2: "City, state, Zip"
+phone: "555-019-2834"
+email: "writer@example.com"
+wordcount: "about 85,000 words"
+---
+```
+
 ## Commands to use the templates.
 
 Regardless of which method you picked, [downloading my templates](https://github.com/rkingett/writertools/archive/refs/heads/main.zip) or making your own via styles, now you need to use them.
 
-If you haven't done so already, make your life a billion times easier by [putting all the templates in your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir)
+[If you haven't done so already, make your life a billion times easier by putting all the templates in your Pandoc data directory](https://pandoc.org/MANUAL.html#option--data-dir)
 
 [After the templates are in the Pandoc data directory,](https://pandoc.org/MANUAL.html#option--data-dir) now it's time to use them!
 
@@ -323,13 +382,13 @@ If you changed the name of your reference document, you will need to tell Pandoc
 We would do this by directing Pandoc to it with this addition.
 
 ```
---reference-doc=ChangeName.docx
+--template="$env:APPDATA\pandoc\shunn.openxml" --reference-doc=ChangeName.docx
 ```
 
 Since I am on Windows, I always just specify the Pandoc data directory anyway, like this in Powershell.
 
 ```
---reference-doc=$env:APPDATA\pandoc\novel.docx
+--template="$env:APPDATA\pandoc\shunn.openxml" --reference-doc="$env:APPDATA\pandoc\novel.docx"
 ```
 
 ### Conversion commands.
@@ -341,34 +400,70 @@ There's two ways to tell Pandoc what to convert, where to convert. The easiest w
 Let's say you keep everything in your My Documents folder. The below command will tell Pandoc to go into your documents folder and convert the file.
 
 ```
-pandoc -s "$home/documents/Draft.md" --reference-doc=$env:APPDATA\pandoc\novel.docx -o "$home/documents/Book.docx"
+pandoc -s "$home/documents/Draft.md" --template="$env:APPDATA\pandoc\shunn.openxml" --reference-doc="$env:APPDATA\pandoc\novel.docx" -o "$home/documents/Book.docx"
 ```
 
 If you renamed a reference document as, reference.docx, the command doesn't need to tell Pandoc what reference document to use. Pandoc will use the 'reference.docx' template by default.
 
 ```
-pandoc -s "$home/documents/Draft.md" -o "$home/documents/Book.docx"
+pandoc -s "$home/documents/Draft.md" --template="$env:APPDATA\pandoc\shunn.openxml" -o "$home/documents/Book.docx"
 ```
 
 But what if you wanted to navigate to the directory first.
 
 We can change directories in Powershell with, CD.
 
-The easiest way is to find your folder, hit your applications key, and then click, copy as path.
+The easiest way is to find your folder, hit Control+Shift, C, to copy the file or folder as a full path, with quotes, ready to paste.
 
 Then, now that path is copied to the clipboard, just type, CD, in Powershell, then hit paste, then enter.
 
 Now we are in your directory, you would use a command like the below because we are already in our desired directory, so no need to specify the full file paths
 
 ```
-pandoc -s Draft.md --reference-doc=$env:APPDATA\pandoc\novel.docx -o Book.docx
+pandoc -s Draft.md --template="$env:APPDATA\pandoc\shunn.openxml" --reference-doc="$env:APPDATA\pandoc\novel.docx" -o Book.docx
 ```
 
-If you renamed your template file, reference.docx, you don't have to tell Pandoc what reference template to use. We can just use a command like the below, excluding the, reference doc = portion.
+If you renamed your template file, reference.docx, and your open XML file default.openxml, you don't have to tell Pandoc what reference template to use. We can just use a command like the below, excluding the, reference doc = portion.
 
 ```
 pandoc -s Draft.md -o Book.docx
 ``` 
+
+### Merging multiple files into one book with your Shun template.
+
+Before reading the below, make sure that *nothing else* is located in the chapter hub, the place where all your chapter files will go.
+
+The easiest way I’ve found of merging multiple files into one book is to [put your custom reference document in the User data directory](https://pandoc.org/MANUAL.html#option--data-dir) so that Pandoc uses the document every time it converts to Docx.
+
+I like manifests because if you have a lot of folders inside of a chapters folder, as an example, a manifest is the easiest way to keep all of that clean and in order.
+
+I typically have a project folder, and then have characters in 1 folder, chapters in another, and notes in a notes folder inside of that project folder.
+
+The below will make the manifest, taking in a number of factors into account.
+
+```
+$u = New-Object System.Text.UTF8Encoding($false); $scan = if (Test-Path -LiteralPath ".\chapters") { ".\chapters" } else { "." }; $disk = @(Get-ChildItem -LiteralPath $scan -Recurse -File | Where-Object { $_.Extension -in '.md', '.txt' -and $_.Name -ne 'manifest.txt' -and $_.Name -notlike '*-Master.md' -and $_.Name -notlike 'readme*' } | Sort-Object { [regex]::Replace($_.DirectoryName, '\d+', { ($args | Select-Object -First 1).Value.PadLeft(5, '0') }) }, { if ($_.BaseName -match '\d') { "0_" + [regex]::Replace($_.Name, '\d+', { ($args | Select-Object -First 1).Value.PadLeft(5, '0') }) } else { "1_" + $_.CreationTimeUtc.Ticks.ToString('D20') + "_" + $_.Name } } | ForEach-Object { $_.FullName -replace ('^' + [regex]::Escape("$PWD\")), '' }); if (Test-Path -LiteralPath ".\manifest.txt") { $kept = @(); $seen = @{}; foreach ($line in @(Get-Content -LiteralPath ".\manifest.txt")) { $trim = $line.Trim(); if (-not $trim) { continue }; $clean = ($trim -replace '^#\s*', '').Trim(); $full = if ([IO.Path]::IsPathRooted($clean)) { $clean } else { Join-Path $PWD $clean }; if (Test-Path -LiteralPath $full) { $rel = (Get-Item -LiteralPath $full).FullName -replace ('^' + [regex]::Escape("$PWD\")), ''; $seen[$rel.ToLower()] = $true; $kept += if ($trim.StartsWith('#')) { "# $rel" } else { $rel } } }; $added = @($disk | Where-Object { -not $seen.ContainsKey($_.ToLower()) }); $final = @($kept + $added); [IO.File]::WriteAllLines("$PWD\manifest.txt", $final, $u); Write-Host "Manifest updated: $($kept.Count) kept in custom order, $($added.Count) new added." } else { [IO.File]::WriteAllLines("$PWD\manifest.txt", $disk, $u); Write-Host "New manifest created with $($disk.Count) file(s)." }
+```
+
+Once the Manifest is created, check it, re-order it, fix it, then run the below to build from that manifest.
+
+```
+if (-not (Test-Path -LiteralPath ".\manifest.txt")) { Write-Error "No manifest.txt found! Run the Manifest Creator/Updater first."; return }; $files = @(Get-Content -LiteralPath ".\manifest.txt" | Where-Object { $_ -and -not $_.TrimStart().StartsWith('#') } | Where-Object { $p = if ([IO.Path]::IsPathRooted($_)) { $_ } else { Join-Path $PWD $_ }; Test-Path -LiteralPath $p }); if ($files.Count -eq 0) { Write-Error "No valid chapter files found in manifest.txt."; return }; foreach ($f in $files) { $p = if ([IO.Path]::IsPathRooted($f)) { $f } else { Join-Path $PWD $f }; $c = [IO.File]::ReadAllText($p) -replace '(?m)^\\+(#{1,6}\s+)', '$1'; if ($c.Length -gt 0) { [IO.File]::WriteAllText($p, $c.TrimEnd() + "`r`n`r`n") } }; $raw = (pandoc -f markdown $files -t plain | Out-String); $wc = ([regex]::Matches($raw, '\S+')).Count; $rounded = if ($wc -ge 1000) { [int]([Math]::Round($wc / 1000.0, [MidpointRounding]::AwayFromZero) * 1000) } else { [int]([Math]::Round($wc / 100.0, [MidpointRounding]::AwayFromZero) * 100) }; $wcText = 'about {0:N0} words' -f $rounded; $meta = @("-M", "wordcount=$wcText"); if (Test-Path -LiteralPath ".\metadata.yaml") { $mTxt = [IO.File]::ReadAllText("$PWD\metadata.yaml"); if ($mTxt -match '(?m)^wordcount:') { $mTxt = [regex]::Replace($mTxt, '(?m)^wordcount:.*$', "wordcount: `"$wcText`""); [IO.File]::WriteAllText("$PWD\metadata.yaml", $mTxt) }; $meta = @("--metadata-file=metadata.yaml", "-M", "wordcount=$wcText") }; $tpl = @(); if (Test-Path "$env:APPDATA\pandoc\shunn.openxml") { $tpl += "--template=$env:APPDATA\pandoc\shunn.openxml" }; if (Test-Path "$env:APPDATA\pandoc\novel.docx") { $tpl += "--reference-doc=$env:APPDATA\pandoc\novel.docx" }; pandoc -s -f markdown @meta $files @tpl -o "$((Get-Item -LiteralPath $PWD).Name).docx"; [System.Media.SystemSounds]::Beep.Play()
+```
+
+And the below will check for all files in a Chapters folder, make the manifest, then compile based off that manifest.
+
+```
+$u = New-Object System.Text.UTF8Encoding($false); if ((Test-Path -LiteralPath ".\chapters") -or -not (Test-Path -LiteralPath ".\manifest.txt")) { $scan = if (Test-Path -LiteralPath ".\chapters") { ".\chapters" } else { "." }; $lines = @(Get-ChildItem -LiteralPath $scan -Recurse -File | Where-Object { $_.Extension -in '.md', '.txt' -and $_.Name -ne 'manifest.txt' -and $_.Name -notlike '*-Master.md' -and $_.Name -notlike 'readme*' } | Sort-Object { [regex]::Replace($_.DirectoryName, '\d+', { $args[0].Value.PadLeft(5, '0') }) }, { [regex]::Replace($_.Name, '\d+', { $args[0].Value.PadLeft(5, '0') }) } | ForEach-Object { $_.FullName -replace ('^' + [regex]::Escape("$PWD\")), '' }); [IO.File]::WriteAllLines("$PWD\manifest.txt", $lines, $u) }; $files = @(Get-Content -LiteralPath ".\manifest.txt" | Where-Object { $_ -and -not $_.StartsWith('#') }); foreach ($f in $files) { $p = if ([IO.Path]::IsPathRooted($f)) { $f } else { Join-Path $PWD $f }; $c = [IO.File]::ReadAllText($p) -replace '(?m)^\\+(#{1,6}\s+)', '$1'; if ($c.Length -gt 0) { [IO.File]::WriteAllText($p, $c.TrimEnd() + "`r`n`r`n") } }; $raw = (pandoc -f markdown $files -t plain | Out-String); $wc = ([regex]::Matches($raw, '\S+')).Count; $rounded = if ($wc -ge 1000) { [int]([Math]::Round($wc / 1000.0, [MidpointRounding]::AwayFromZero) * 1000) } else { [int]([Math]::Round($wc / 100.0, [MidpointRounding]::AwayFromZero) * 100) }; $wcText = 'about {0:N0} words' -f $rounded; $meta = @("-M", "wordcount=$wcText"); if (Test-Path -LiteralPath ".\metadata.yaml") { $mTxt = [IO.File]::ReadAllText("$PWD\metadata.yaml"); if ($mTxt -match '(?m)^wordcount:') { $mTxt = [regex]::Replace($mTxt, '(?m)^wordcount:.*$', "wordcount: `"$wcText`""); [IO.File]::WriteAllText("$PWD\metadata.yaml", $mTxt) }; $meta = @("--metadata-file=metadata.yaml", "-M", "wordcount=$wcText") }; $tpl = @(); if (Test-Path "$env:APPDATA\pandoc\shunn.openxml") { $tpl += "--template=$env:APPDATA\pandoc\shunn.openxml" }; if (Test-Path "$env:APPDATA\pandoc\novel.docx") { $tpl += "--reference-doc=$env:APPDATA\pandoc\novel.docx" }; pandoc -s -f markdown @meta $files @tpl -o "$((Get-Item -LiteralPath $PWD).Name).docx"; [System.Media.SystemSounds]::Beep.Play()
+```
+
+
+## Other resources.
+
+* [You can also find other Shun Manuscript templates on this website](https://pandoc-templates.org/)
+* [This other tutorial has reference files for LibreOffice](https://www.autodidacts.io/convert-markdown-to-standard-manuscript-format-odts-docs-and-pdfs-with-pandoc/)
+
+I hope this helped someone! It can take a lot to set up, but when you do get it set up, you can just write in plain text, and convert it to a beautiful, formatted, document in seconds!
 
 # Extra tutorials and optional enhancements.
 
@@ -408,91 +503,6 @@ I often times split longer projects up into separate files. I am a lazy person t
 1..10 | ForEach-Object { New-Item ('Chapter{0:D2}.md' -f $_) }
 ```
 
-## Sorting and renaming multiple files for Pandoc.
-
-If you made your files by hand, instead of having the PC make new files for you, sometimes they can get out of hand and if we try to convert stuff without the order correct, Pandoc won't know what chapter comes first in the sequence so we need to make it easier for Pandoc to know what comes before what.
-
-The below command will sort all Markdown files.
-
-```
-Get-ChildItem *.md | Sort-Object CreationTime | ForEach-Object -Begin { $i = 1 } -Process { Rename-Item $_.FullName -NewName (("{0:D3} - {1}" -f $i, $_.Name)) ; $i++ }
-```
-
-The below will change all text documents to .MD files and then sort them.
-
-```
-Get-ChildItem *.txt | Sort-Object CreationTime | ForEach-Object -Begin { $i = 1 } -Process { $newName = "{0:D3} - {1}" -f $i, ($_.BaseName + ".md") ; Rename-Item $_.FullName -NewName $newName ; $i++ }
-```
-
-The below sorts your Markdown files if you did not use any numbering at all.
-
-```
-Get-ChildItem *.md | Sort-Object CreationTime | ForEach-Object -Begin { $i = 1 } -Process { $cleanName = $_.Name -replace '^\d+\s*-\s*\d+\s*-\s*|^\d+\s*-\s*', ''; $newName = "{0:D3} - {1}" -f $i, $cleanName; Rename-Item $_.FullName -NewName $newName; $i++ }
-```
-
-## Merging multiple files into one book with your Shun template.
-
-Before reading the below, make sure that *nothing else* is located in the chapter hub, the place where all your chapter files will go.
-
-The easiest way I’ve found of merging multiple files into one book is to [put your custom reference document in the User data directory](https://pandoc.org/MANUAL.html#option--data-dir) so that Pandoc uses the document every time it converts to Docx.
-
-If you want to split your chapters up into separate files, you need to specify each input file name, in order, so that it will merge all the files into one document in order.
-
-The easiest way of making sure multiple files stays in order for Pandoc is to name all your files something like,
-
-
-01Prologue.md
-
-Make sure files start with a numbered sequence, like...
-
-01
-
-001
-
-0001
-
-00001
-
-Let’s say you have a folder called Book. Inside of that folder, you have Markdown files. The below command works well if all files are in the same folder, named and sorted correctly.
-
-```
-pandoc -s (Get-ChildItem *.md).FullName --reference-doc=$env:APPDATA\pandoc\novel.docx -o Book.docx
-```
-
-If you have a directory of other file types that you want to merge into one Markdown file, use the below command.
-
-```
-pandoc (Get-ChildItem _._).FullName --wrap=none -o final.md
-```
-
-Alternatively, you can use the below command to rename all files in a directory sequentially by date, then concatenate, or merge, all the reorderd files in a directory. The below Powershell command will rename all files in a directory sequentially by date created and then merge them with Pandoc.
-
-```
-Get-ChildItem _._ | %{Rename-Item $ _-NewName ('{0}{1}' -f $_.LastWriteTime.toString("yyyyMMdd-hhmmss"), $_.Extension)}; pandoc (Get-ChildItem _._).FullName --reference-doc=$env:APPDATA\pandoc\novel.docx -o final.docx
-```
-
-The semicolon in the above is intentional. The above command performs two commands one after the other.
-
-Finally, alternatively, you can also list them one at a time. To list them all one at a time, make sure you specify each text file in the command. For example,
-
-```
-pandoc -s -o Book.docx ch1.md ch2.md ch3.md ch4.md ch5.md
-```
-
-## Using a manifest to convert multiple files.
-
-I like manifests because if you have a lot of folders inside of a chapters folder, as an example, a manifest is the easiest way to keep all of that clean and in order.
-
-I typically have a project folder, and then have characters in 1 folder, chapters in another, and notes in a notes folder inside of that project folder.
-
-The below will check for all files in a Chapters folder, make the manifest, then compile based off that manifest.
-
-To one command one at a time, run the command before the, &&
-
-```
-(Get-ChildItem -Path .\chapters -Recurse -File -Filter *.md | Sort-Object DirectoryName, Name).ForEach({ "/chapters/$($_.FullName -replace '^.*\\chapters\\', '' -replace '\\', '/')" }) | Out-File -FilePath .\manifest.txt -Encoding utf8 && pandoc @manifest.txt -s --file-scope --reference-doc=$env:APPDATA\pandoc\novel.docx -o "Book.docx"
-```
-
 ## Converting multiple DOCX files into Markdown.
 
 Just in case you wanted to convert any directory of Docx files to Markdown, and the order doesn’t matter, use the below command after navigating to the directory containing the files in power shell.
@@ -502,30 +512,6 @@ gci -r -i *.docx |foreach{$md=$_.directoryname+"\"+$_.basename+".md";pandoc -f d
 ```
 
 The above will make Markdown versions of your Docx files. It won’t merge all of them though, only make an MD version of your Docx files in the folder.
-
-If you wanted to merge, or concatenate, all files in a directory with Powershell, make sure the files are named in sequential order.
-
-If you want to rearrange and rename all files in a directory then merge them with Pandoc, use the below command, including the semicolon.
-
-```
-Get-ChildItem _._ | %{Rename-Item $ _-NewName ('{0}{1}' -f $_.LastWriteTime.toString("yyyyMMdd-hhmmss"), $_.Extension)} && pandoc (get-item _._).FullName --wrap=none -o final.md
-```
-
-I personally prefix all of mine like this, 00.
-
-It reads like this.
-
-001
-
-002
-
-003
-
-After all files are where you need them to be, merge all files in powershell with this command.
-
-```
-pandoc (get-item _._).FullName --wrap=none -o final.md
-```
 
 ## Using prosegrinder's scripts on Windows.
 
@@ -593,15 +579,19 @@ pandoc -s draft.docx --output draft.md --wrap=none
 
 There might be cases where you need to work with track changes but you want track changes to work in your text editor.
 
-I explain in greater detail about this [in my plain text workflow explanation](/posts/6121) but if you just want some commands to use, use the below.
+[I explain in greater detail about this in my plain text workflow explanation](/posts/6121) but if you just want some commands to use, use the below.
 
-`pandoc -s draft.docx --output draft.md --wrap=none --track-changes=all`
+```
+pandoc -s draft.docx --output draft.md --wrap=none --track-changes=all
+```
 
 The above command prints all suggestions and comments, but does not accept or reject anything.
 
 If I want to accept everything and just read the changed output as plain text, I use,
 
-`pandoc -s draft.docx --output draft.md --wrap=none --track-changes=accept`
+``
+`pandoc -s draft.docx --output draft.md --wrap=none --track-changes=accept
+```
 
 The above accept command doesn’t include comments in the output so if I want to read comments as plain text but exclude all the suggestions, I accept all suggested changes in Microsoft Word by pressing, accept all and stop tracking, in the document. I then save and close the document. With Pandoc, I then put,
 
@@ -609,29 +599,6 @@ The above accept command doesn’t include comments in the output so if I want t
 pandoc -s draft.docx --output draft.md --wrap=none --track-changes=all
 ```
 
-## Other resources.
+## The end. Donation?
 
-* [You can also find other Shun Manuscript templates on this website](https://pandoc-templates.org/)
-* [This other tutorial has reference files for LibreOffice](https://www.autodidacts.io/convert-markdown-to-standard-manuscript-format-odts-docs-and-pdfs-with-pandoc/)
-
-## Some notes about writing manuscripts in Markdown.
-
-Your chapters are going to be headings, so, if you want to make a new chapter heading, you’d just write, either of the below depending on your preference.
-
-If you want to make all chapters a heading level 1, use one `#`
-
-If you want chapters to be heading level 2, use two `##`
-
-For example, if you wanted all chapters to be level 1 headings, you’d write,
-
-`# Chapter 1.`
-
-If you wanted all chapters to be heading 2, you would write it like this,
-
-`## chapter 1.`
-
-To automatically convert "dumb" quotes into "smart" quotes, as well as turning fake em-dashes — the kind made with two hyphens — into real em-dashes (—), and turning three periods (…) into ellipse, add the below to any of the above commands for outputting books and other documents,
-
-`--smart`
-
-I hope this helped someone! It can take a lot to set up, but when you do get it set up, you can just write in plain text, and convert it to a beautiful, formatted, document in seconds!
+[If you found this guide helpful, consider tossing some money my way](/tips)
