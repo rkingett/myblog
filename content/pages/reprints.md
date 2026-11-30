@@ -1,7 +1,7 @@
 ---
 title: Reprints
-permalink: /reprints/
-redirect_from: ['/reprint/', '/posts/yes-you-may-syndicate-my-work/', '/syndicate/']
+permalink: /share/
+redirect_from: ['/reprint/', '/reprints/', '/posts/yes-you-may-syndicate-my-work/', '/syndicate/']
 eleventyNavigation:
   title: Reprints
   parent: About
@@ -40,7 +40,7 @@ I publish full text RSS feeds that will be perfect for syndication. If you’re 
 Since not everyone uses RSS feeds, here are other ways to download my writings.
 
 1. [Download or browse my posts archive folder](https://drive.google.com/drive/folders/1SGfMf1JAcEJw_Sg6n3QLCiUVot6crzpi?usp=sharing)
-2. [Grab any of my audio files here](https://drive.google.com/drive/folders/18yPED7q0XESLVQlo-u--rwl1QB7jkmVP?usp=sharing)
+2. [Grab any of my audio files here](https://www.dropbox.com/scl/fo/mr1jchiknfqnz317dx9tj/AAxSWKLN9OWeZPD3USQfO34?rlkey=nfxz8oykjwb6l1wi9pe3j87ag&st=pqqn0ff0&dl=0) [And or grab the backup audio download folder](https://drive.google.com/drive/folders/18yPED7q0XESLVQlo-u--rwl1QB7jkmVP?usp=sharing)
 3. [Ask me for the original Markdown file](/contact)
 
 ## Syndication ideas.
