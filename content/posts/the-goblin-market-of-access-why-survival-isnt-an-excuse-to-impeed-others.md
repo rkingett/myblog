@@ -1,0 +1,74 @@
+---
+title: "The Goblin Market of Access: Why Survival Isn't an Excuse to Impeed Others."
+date: '2026-12-01T06:07:41.014076+00:00'
+tags: [blog and journal, rants]
+permalink: "/posts/the-goblin-market-of-access-why-survival-isnt-an-excuse-to-impeed-others/"
+---
+
+Mood: Exhausted with disability libertarianism.
+
+The radiator in the corner of my apartment clanks twice and settles into a dry hiss that smells faintly of scorched dust.
+
+I am sitting at my desk with my mechanical keyboard clattering under my fingertips and my screen reader firing clipped syllables straight into my ears at a speed that makes sighted visitors wince and my mug of steeped oolong cooling beside my right elbow and a familiar band of muscle tightness creeping up my left forearm as I scroll through yet another Mastodon thread where an anti-LLM critic explains, calmly and repeatedly, that their fury at generative AI companies is not an attack on individual disabled people scraping by on whatever tools they can reach.
+
+[Published scholars like Emily M. Bender](https://en.wikipedia.org/wiki/Emily_M._Bender) are not kicking down doors to confiscate lifelines from blind folks acting out of desperation. Yet, every single week, a chorus of blind social media users storms into those replies anyway, sidestepping the entire structural argument just to shout, *"BUT I CAN MAKE ACCESSIBLE SOFTWARE!"*
+
+Like, no shit. Things are bigger than immediate software independence. There is a massive difference between asserting your right to survive inside a hostile digital economy and weaponizing your personal convenience like a wrecking ball to smash broader systemic critiques.
+
+Let us establish one truth before anyone twists my words.
+
+[I fully believe disabled people should use whatever tools they need to use in order to survive a hostile world. This includes unethical avenues.](https://yatil.net/blog/band-aid-accessibility) What I object to is blocking others from advocating for themselves because we have an access need.
+
+Make no mistake. The reason so many blind people reach for large language models in the first place is because the technology industry has failed us for decades and keeps failing us every single morning. Knowing that failure intimately does not mean we shrug and sign over the lease on our ethics. It means we demand slow, collaborative, patient, and genuinely inclusive engineering that builds accessibility into the load-bearing trusses instead of bolting flimsy scrap onto the roof.
+
+Now, have I encountered miserable assholes on social media telling disabled people to kill themselves merely for touching an LLM? Yes, I have heard those vile threats reverberate across timelines too many times, and my answer to every single one of those dicks is simple. Your rage is aimed at the wrong person, chief. Everyone with a working conscience already agrees those harassers are spineless shitheads.
+
+What I will never call wrong, however, is people erupting in righteous anger when an institution like Proton lies straight to its users' teeth by promising AI features will stay out of the suite while quietly letting machine-generated code seep through the floorboards anyway. Calling out corporate deception does not steal a single crumb off a blind person's plate. People are furious at unaccountable institutions, not at you trying to read your grocery receipt. Still, I keep listening to blind Mastodon users hold up their personal independence like a riot shield to deflect every ounce of heat aimed at the AI industry, refusing to acknowledge the water guzzled, the labor stolen, the electric grids buckled, or the artists harmed. At this point, the cadence of those replies sounds indistinguishable from non-disabled venture-capital boosters chanting from a marketing script.
+
+I can already hear the smug chorus of blind people queuing up the gotcha: *Gasp! Robert, don't you use an LLM yourself?*
+
+Damn right I have used them, and I despise the fact that Tech Bros and careless institutions have rigged the infrastructure so tightly that dodging them is nearly impossible.
+
+[I sometimes use blind-made software crafted by blind developers who use LLMs to make the thing but also actually understand screen readers,](/tools/) and when someone dumps an untagged, jumbled PDF into my inbox, I run traditional OCR first every single time. When OCR chokes on an abysmal  scan and leaves me stranded outside a vital document, I have fed that stubborn file to a cloud model just to extract the text I need to survive.
+
+Living an immaculate, LLM-free life is a luxury that an inaccessible society has stripped from my hands. Eating a survival ration out of the rubble does not mean I owe a thank-you note to the arsonists who burned the library down.
+
+[In Christina Rossetti's *Goblin Market*, starving people buy strange, bewitched fruit hawked in the evening air.](https://en.wikisource.org/wiki/Goblin_Market_and_Other_Poems_(1862)) Chewing that fruit to stop your ribs from caving in does not require you to join the goblins' sales team.
+
+Do not misunderstand my frustration. [I am so fucking tired of fake, performative sighted allies who offer hollow sympathy while leaving the ramp broken.](/posts/disability-dongle/) Recognizing that exhaustion does not justify pretending that genuine allies do not exist, nor does it excuse the cold "fuck you, I got mine" swagger poisoning blind social media. Too many blind Mastodon users talk as though sighted society deserves whatever economic or ecological wreckage the AI bubble brings simply because sighted people never made the world accessible to us first. They act as if we live in a sovereign disability libertarian state where solidarity is an optional subscription fee. Meanwhile, not a single major blindness publication or established blindness organization will speak with real spine about the tangible harm these corporations inflict every day, never once asking why a fraction of those billions in compute money wasn't invested in making physical neighborhoods and digital interfaces safe to navigate. When blind boosters sneer the word *Luddite* at critics, they only expose their own historical amnesia: the original Luddites understood looms and mechanics better than the factory bosses did, and they smashed the frames because owners weaponized automation to crush wages, gut safety standards, shatter community care, and hoard every cent of profit.
+
+If demanding solidarity with workers and other marginalized people makes me "not pro-blind" by the standards of the loudest voices on Mastodon, then stamp that label on my forehead and hand me the microphone.
+
+A blind programmer recently laid out a brutal truth that keeps echoing in my skull. For decades, large portions, but not all, of blind social media users have drifted into a comfortable, conservative complacency, hugging the knees of Google and Apple monopolies just because their devices stay barely accessible enough to get by. We bite our tongues on corporate consolidation out of sheer terror that the giants will yank away the tiny ramps they tossed us, and we dismiss anyone fighting those monopolies as an immature radical. Worse yet, we stand by quietly while our own institutions throw queer and marginalized disabled people under the bus the second politics get uncomfortable.
+
+[Remember how a major blindness organization promised LGBTQ+ blind folks a side-by-side convention space and then yanked the rug out at the eleventh hour, a betrayal documented on the *Living Blindfully* podcast?](https://www.livingblindfully.com/lb0267transcript/)
+
+Remember how plenty of blind folks on social media argued accessibility never belonged under DEI initiatives because MAGA politicians might target it too, proving how fast some of us will shove Black, brown, queer, and trans siblings out of the lifeboat just to keep our own dry seat?
+
+[That exact same desperate short-termism is running wild in places like the *audiogames.net* developer forums, where anyone questioning the AI evangelism gets dogpiled as a dinosaur blocking a glorious automated future where non-coders can magically conjure blind friendly apps.(https://forum.audiogames.net/forum/28/developers-room/) Nobody stops to calculate the shear stress on that delusion: what happens when the speculative bubble ruptures and companies finally have to price tokens at what the compute actually costs? A single upstream dependency shifts by half a millimeter, and all that brittle, machine-generated accessibility code collapses into useless rubble that not one human being knows how to repair. Consider what is already happening with AI-generated audio descriptions flooding community vaults while veteran human describers and dedicated volunteers get shouted down for pointing out blatant errors. When a model makes up a character's gesture or fabricates a room detail, how would a blind listener even know the story was mangled?
+
+You sit back thinking you shared the exact same film as your friends, when the machine actually fed you an unstable counterfeit missing half its walls.
+
+Every accessibility workaround bolted onto an LLM right now is temporary scaffolding nailed into rotting timber, because these corporations do not love you and will drop you the instant the profit curve bends downward. Society kept the bar flat on the floorboards for so long that a lukewarm puddle of machine guesswork feels like a freshly baked loaf of bread, and the Tech Bros are banking on our starvation to silence our solidarity.
+
+We do not have to live inside that corporate hostage crisis, and I know it because I have felt the alternative hum against my own skin. A little while ago, I sat in with a non-LLM hacker collective made up of marginalized tinkerers and independent hardware makers, and we spent our time brainstorming how to make a computer's BIOS talk from the metal up. Nobody sneered at disability needs, and nobody tried to sell us a subscription to a cloud monolith. People simply leaned in and traded real engineering torque for real human freedom.
+
+Not long after that, I spent three straight hours on the phone with a blind woman in tech who had stumbled onto *Sightless Scribbles*. She uses LLMs in her day-to-day workflow, and I never once raised my voice or lectured her for surviving.
+
+Instead, her breath settled into a calm rhythm across the line as we dissected Tech Bro rot together, and she agreed with every single critique I laid out about exploitation and false promises.
+
+Two disabled people stood on different patches of ground, and neither one needed to erase the other to feel safe. She honored my refusal to praise the Tech Bros, and I honored the practical friction she runs into every day at work. We built a pocket of cedar-solid, unshakeable trust right over the copper wire without demanding purity and without excusing billionaires. That three-hour call carried more Disability joy than ten thousand smug Mastodon threads combined.
+
+Solidarity is never a transactional punch-card where you wait until your own ramp is poured before you start caring who else is bleeding on the gravel outside. Real community means fighting with everything we have for the Deaf friend shut out by garbage auto-captions, for the non-verbal autistic comrade suffocating under the high-pitched electronic whine of a hostile room, for the underpaid janitor whose knees absorb the cost of a scrubbed lobby, and for the warehouse worker whose muscles are worn ragged by metric-tracking software.
+
+I do not want the lonely, silent penthouse of "total independence" that corporate charities and disability libertarians keep trying to sell us.
+
+I would rather share a chaotic, crowded house with twenty messy, stubborn human beings where a racialized blind friend cares for someone with Cerebral Palsy by feeding them without judgement, and a Deaf neighbor helps carry the groceries while everybody argues lovingly over dinner.
+
+Real access means rejecting ableism in every single room it hides: including the lateral ableism rotting inside our own community when blind folks police each other's stimming, living situation, sneer at audiobooks, brag about passing as sighted, or abandon disabled siblings whose bodies exist differently than ours.
+
+Instead, I want the messy friction of love and community beyond the singular blindness. Give me the disability clashes, the shared weight, the stubborn tenderness, the refusal to cross a picket line even when my fingers ache: we survive together, or the machines win by teaching us to starve alone.
+
+***
+
+[If you enjoyed this rant, you might enjoy browsing the Disability archive at the Anarchist Library](https://theanarchistlibrary.org/category/topic/disability)
