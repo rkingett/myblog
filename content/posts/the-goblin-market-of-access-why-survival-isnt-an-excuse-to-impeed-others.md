@@ -1,8 +1,9 @@
 ---
-title: "The Goblin Market of Access: Why Survival Isn't an Excuse to Impeed Others."
+title: "The Goblin Market of Access: Why Survival Isn't an Excuse to Impede Others."
 date: '2026-12-01T06:07:41.014076+00:00'
 tags: [blog and journal, rants]
-permalink: "/posts/the-goblin-market-of-access-why-survival-isnt-an-excuse-to-impeed-others/"
+permalink: "/posts/goblin-market-of-access/"
+redirect_from: ['/posts/the-goblin-market-of-access-why-survival-isnt-an-excuse-to-impeed-others/', '/posts/goblin/']
 ---
 
 Mood: Exhausted with disability libertarianism.
@@ -45,7 +46,7 @@ A blind programmer recently laid out a brutal truth that keeps echoing in my sku
 
 Remember how plenty of blind folks on social media argued accessibility never belonged under DEI initiatives because MAGA politicians might target it too, proving how fast some of us will shove Black, brown, queer, and trans siblings out of the lifeboat just to keep our own dry seat?
 
-[That exact same desperate short-termism is running wild in places like the AudioGames.net* developer forums, where anyone questioning the AI evangelism gets dogpiled as a dinosaur blocking a glorious automated future where non-coders can magically conjure blind friendly apps.](https://forum.audiogames.net/forum/28/developers-room/) Nobody stops to calculate the shear stress on that delusion: what happens when the speculative bubble ruptures and companies finally have to price tokens at what the compute actually costs? A single upstream dependency shifts by half a millimeter, and all that brittle, machine-generated accessibility code collapses into useless rubble that not one human being knows how to repair. Consider what is already happening with AI-generated audio descriptions flooding community vaults while veteran human describers and dedicated volunteers get shouted down for pointing out blatant errors. When a model makes up a character's gesture or fabricates a room detail, how would a blind listener even know the story was mangled?
+[That exact same desperate short-termism is running wild in places like the AudioGames.net developer forums, where anyone questioning the AI evangelism gets dogpiled as a dinosaur blocking a glorious automated future where non-coders can magically conjure blind friendly apps.](https://forum.audiogames.net/forum/28/developers-room/) Nobody stops to calculate the shear stress on that delusion: what happens when the speculative bubble ruptures and companies finally have to price tokens at what the compute actually costs? A single upstream dependency shifts by half a millimeter, and all that brittle, machine-generated accessibility code collapses into useless rubble that not one human being knows how to repair. Consider what is already happening with AI-generated audio descriptions flooding community vaults while veteran human describers and dedicated volunteers get shouted down for pointing out blatant errors. When a model makes up a character's gesture or fabricates a room detail, how would a blind listener even know the story was mangled?
 
 You sit back thinking you shared the exact same film as your friends, when the machine actually fed you an unstable counterfeit missing half its walls.
 
@@ -65,7 +66,7 @@ I do not want the lonely, silent penthouse of "total independence" that corporat
 
 I would rather share a chaotic, crowded house with twenty messy, stubborn human beings where a racialized blind friend cares for someone with Cerebral Palsy by feeding them without judgement, and a Deaf neighbor helps carry the groceries while everybody argues lovingly over dinner.
 
-Real access means rejecting ableism in every single room it hides: including the lateral ableism rotting inside our own community when blind folks police each other's stimming, living situation, sneer at audiobooks, brag about passing as sighted, or abandon disabled siblings whose bodies exist differently than ours.
+Real access means rejecting ableism in every single room it hides: including [the lateral ableism](https://oxford-review.com/the-oxford-review-dei-diversity-equity-and-inclusion-dictionary/lateral-ableism-definition-and-explanation/) rotting inside our own community when blind folks police each other's stimming, living situation, sneer at audiobooks, brag about passing as sighted, or abandon disabled siblings whose bodies exist differently than ours.
 
 Instead, I want the messy friction of love and community beyond the singular blindness. Give me the disability clashes, the shared weight, the stubborn tenderness, the refusal to cross a picket line even when my fingers ache: we survive together, or the machines win by teaching us to starve alone.
 
