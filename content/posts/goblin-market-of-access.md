@@ -1,7 +1,7 @@
 ---
 title: "The Goblin Market of Access: Why Survival Isn't an Excuse to Impede Others."
 date: '2026-12-01T06:07:41.014076+00:00'
-tags: [blog and journal, rants]
+tags: [blog and journal, syndicate]
 permalink: "/posts/goblin-market-of-access/"
 redirect_from: ['/posts/the-goblin-market-of-access-why-survival-isnt-an-excuse-to-impeed-others/', '/posts/goblin/']
 ---
@@ -34,7 +34,7 @@ Damn right I have used them, and I despise the fact that Tech Bros and careless 
 
 Living an immaculate, LLM-free life is a luxury that an inaccessible society has stripped from my hands. Eating a survival ration out of the rubble does not mean I owe a thank-you note to the arsonists who burned the library down.
 
-[In Christina Rossetti's *Goblin Market*, starving people buy strange, bewitched fruit hawked in the evening air.](https://en.wikisource.org/wiki/Goblin_Market_and_Other_Poems_(1862)) Chewing that fruit to stop your ribs from caving in does not require you to join the goblins' sales team.
+[In Christina Rossetti's *Goblin Market*, starving people buy strange, bewitched fruit hawked in the evening air.](https://www.gutenberg.org/ebooks/16950) Chewing that fruit to stop your ribs from caving in does not require you to join the goblins' sales team.
 
 Do not misunderstand my frustration. [I am so fucking tired of fake, performative sighted allies who offer hollow sympathy while leaving the ramp broken.](/posts/disability-dongle/) Recognizing that exhaustion does not justify pretending that genuine allies do not exist, nor does it excuse the cold "fuck you, I got mine" swagger poisoning blind social media. Too many blind Mastodon users talk as though sighted society deserves whatever economic or ecological wreckage the AI bubble brings simply because sighted people never made the world accessible to us first. They act as if we live in a sovereign disability libertarian state where solidarity is an optional subscription fee. Meanwhile, not a single major blindness publication or established blindness organization will speak with real spine about the tangible harm these corporations inflict every day, never once asking why a fraction of those billions in compute money wasn't invested in making physical neighborhoods and digital interfaces safe to navigate. When blind boosters sneer the word *Luddite* at critics, they only expose their own historical amnesia: the original Luddites understood looms and mechanics better than the factory bosses did, and they smashed the frames because owners weaponized automation to crush wages, gut safety standards, shatter community care, and hoard every cent of profit.
 
@@ -48,7 +48,7 @@ A blind programmer recently laid out a brutal truth that keeps echoing in my sku
 
 Remember how plenty of blind folks on social media argued accessibility never belonged under DEI initiatives because MAGA politicians might target it too, proving how fast some of us will shove Black, brown, queer, and trans siblings out of the lifeboat just to keep our own dry seat?
 
-[That exact same desperate short-termism is running wild in places like the AudioGames.net developer forums, where anyone questioning the AI evangelism gets dogpiled as a dinosaur blocking a glorious automated future where non-coders can magically conjure blind friendly apps.](https://forum.audiogames.net/forum/28/developers-room/) Nobody stops to calculate the shear stress on that delusion: what happens when the speculative bubble ruptures and companies finally have to price tokens at what the compute actually costs? A single upstream dependency shifts by half a millimeter, and all that brittle, machine-generated accessibility code collapses into useless rubble that not one human being knows how to repair. Consider what is already happening with AI-generated audio descriptions flooding community vaults while veteran human describers and dedicated volunteers get shouted down for pointing out blatant errors. When a model makes up a character's gesture or fabricates a room detail, how would a blind listener even know the story was mangled?
+[That exact same desperate short-termism is running wild in places like the AudioGames.net developer forums, where anyone questioning the AI evangelism gets dogpiled as a dinosaur blocking a glorious automated future where non-coders can magically conjure blind friendly apps.](https://forum.audiogames.net/forum/28/developers-room/) Nobody stops to calculate the shear stress on that delusion: what happens when the speculative bubble ruptures and companies finally have to price tokens at what the compute actually costs? A single upstream dependency shifts by half a millimeter, and all that brittle, machine-generated accessibility code collapses into useless rubble that not one human being knows how to repair. Consider what is already happening with AI-generated [audio description](https://adp.acb.org/where-to-find-ad) flooding community vaults while veteran human describers and dedicated volunteers get shouted down for pointing out blatant errors. When a model makes up a character's gesture or fabricates a room detail, how would a blind listener even know the story was mangled?
 
 You sit back thinking you shared the exact same film as your friends, when the machine actually fed you an unstable counterfeit missing half its walls.
 

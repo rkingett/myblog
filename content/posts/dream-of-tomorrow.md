@@ -35,4 +35,4 @@ Fear dies. The borders collapse. The atmosphere settles. A hand finds mine. In i
 
 People tell me this utopia is impossible. They tell me it sounds foolish. Perhaps. But how can we move forward if our dreams do not terrify the present?
 
-If you enjoyed this dream, you might enjoy [Daydream by Hannah Grace](https://bookshop.org/a/77/9781668026250)
+If you enjoyed this dream, you might enjoy [Someone to Daydream About by Sydney Langford.](https://bookshop.org/a/77/9780374393663)
